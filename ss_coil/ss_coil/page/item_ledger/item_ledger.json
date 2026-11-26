@@ -1,0 +1,14 @@
+{
+ "doctype": "Page",
+ "name": "item-ledger",
+ "page_name": "item-ledger",
+ "title": "Item Ledger",
+ "module": "SS Coil",
+ "icon": "list-ordered",
+ "standard": "Yes",
+ "roles": [
+  {"role": "System Manager"},
+  {"role": "Stock Manager"},
+  {"role": "Stock User"}
+ ]
+}

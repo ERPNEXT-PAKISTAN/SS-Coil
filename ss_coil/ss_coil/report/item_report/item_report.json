@@ -1,0 +1,17 @@
+{
+ "doctype": "Report",
+ "name": "Item Report",
+ "report_name": "Item Report",
+ "module": "SS Coil",
+ "ref_doctype": "Stock Ledger Entry",
+ "report_type": "Script Report",
+ "is_standard": "Yes",
+ "disabled": 0,
+ "prepared_report": 0,
+ "add_total_row": 0,
+ "roles": [
+  {"role": "Stock Manager"},
+  {"role": "Stock User"},
+  {"role": "System Manager"}
+ ]
+}

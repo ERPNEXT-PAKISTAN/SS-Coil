@@ -4,6 +4,7 @@ import frappe
 
 WORKSPACE_NAME = "SS Coil Space"
 SS_COIL_FLOW_PAGE = "ss-coil-flow"
+ITEM_LEDGER_PAGE = "item-ledger"
 
 # Standalone DocTypes in the SS Coil module (exclude child tables).
 APP_DOCTYPES = (
@@ -34,6 +35,7 @@ SCRIPT_REPORTS = (
 	("Production Planning SS Coil", "SS Coil"),
 	("Coil Stock Movement", "Stock Ledger Entry"),
 	("Coil Tag Stock Trace", "Tag Registry"),
+	("Item Report", "Stock Ledger Entry"),
 )
 
 WORKSPACE_NUMBER_CARDS = (
@@ -63,6 +65,7 @@ WORKSPACE_CONTENT = (
 
 WORKSPACE_SHORTCUTS = (
 	{"type": "Report", "link_to": "SS Coil Sales Report", "label": "SS Coil Sales Report", "color": "Green", "doc_view": "List"},
+	{"type": "Page", "link_to": ITEM_LEDGER_PAGE, "label": "Item Ledger", "color": "Blue", "doc_view": ""},
 	{"type": "Page", "link_to": SS_COIL_FLOW_PAGE, "label": "SS Coil Flow", "color": "Orange", "doc_view": ""},
 	{"type": "DocType", "link_to": "SS Coil", "label": "SS Coil", "color": "Blue", "doc_view": "List"},
 	{"type": "DocType", "link_to": "Sales Order", "label": "Sales Order", "color": "Orange", "doc_view": "List"},
@@ -78,10 +81,12 @@ WORKSPACE_SHORTCUTS = (
 	{"type": "Report", "link_to": "Tag Registry Trace", "label": "Tag Registry Trace", "color": "Red", "doc_view": "List"},
 	{"type": "Report", "link_to": "Coil Stock Movement", "label": "Coil Stock Movement", "color": "Blue", "doc_view": "List"},
 	{"type": "Report", "link_to": "Coil Tag Stock Trace", "label": "Coil Tag Stock Trace", "color": "Purple", "doc_view": "List"},
+	{"type": "Report", "link_to": "Item Report", "label": "Item Report", "color": "Blue", "doc_view": "List"},
 )
 
 SIDEBAR_ITEMS = (
 	{"type": "Link", "label": "Home", "link_to": WORKSPACE_NAME, "link_type": "Workspace", "icon": "home", "indent": 0, "child": 0},
+	{"type": "Link", "label": "Item Ledger", "link_to": ITEM_LEDGER_PAGE, "link_type": "Page", "icon": "list-ordered", "indent": 0, "child": 0},
 	{"type": "Link", "label": "SS Coil Flow", "link_to": SS_COIL_FLOW_PAGE, "link_type": "Page", "icon": "route", "indent": 0, "child": 0},
 	{"type": "Section Break", "label": "Production", "icon": "layers", "indent": 0, "child": 0, "collapsible": 1, "keep_closed": 0},
 	{"type": "Link", "label": "SO Production Plan", "link_to": "SO Production Plan", "link_type": "DocType", "icon": "", "indent": 1, "child": 1},
@@ -104,6 +109,7 @@ SIDEBAR_ITEMS = (
 	{"type": "Link", "label": "Tag Registry Trace", "link_to": "Tag Registry Trace", "link_type": "Report", "icon": "", "indent": 1, "child": 1},
 	{"type": "Link", "label": "Coil Stock Movement", "link_to": "Coil Stock Movement", "link_type": "Report", "icon": "package", "indent": 1, "child": 1},
 	{"type": "Link", "label": "Coil Tag Stock Trace", "link_to": "Coil Tag Stock Trace", "link_type": "Report", "icon": "git-branch", "indent": 1, "child": 1},
+	{"type": "Link", "label": "Item Report", "link_to": "Item Report", "link_type": "Report", "icon": "package", "indent": 1, "child": 1},
 )
 
 
@@ -162,6 +168,19 @@ def sync_ss_coil_workspace():
 				"label": "SS Coil Flow",
 				"link_type": "Page",
 				"link_to": SS_COIL_FLOW_PAGE,
+				"onboard": 1,
+				"is_query_report": 0,
+				"hidden": 0,
+			},
+		)
+	if frappe.db.exists("Page", ITEM_LEDGER_PAGE):
+		ws.append(
+			"links",
+			{
+				"type": "Link",
+				"label": "Item Ledger",
+				"link_type": "Page",
+				"link_to": ITEM_LEDGER_PAGE,
 				"onboard": 1,
 				"is_query_report": 0,
 				"hidden": 0,

@@ -35,6 +35,16 @@
   {
    "hidden": 0,
    "is_query_report": 0,
+   "label": "Item Ledger",
+   "link_count": 0,
+   "link_to": "item-ledger",
+   "link_type": "Page",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
    "label": "Planning & Production",
    "link_count": 0,
    "link_type": "DocType",
@@ -74,6 +84,26 @@
   {
    "hidden": 0,
    "is_query_report": 0,
+   "label": "Coil Balance Type",
+   "link_count": 0,
+   "link_to": "Coil Balance Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Tolerances on Thickness",
+   "link_count": 0,
+   "link_to": "Tolerances on Thickness",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
    "label": "Mills",
    "link_count": 0,
    "link_to": "Mills",
@@ -97,16 +127,6 @@
    "label": "For Customer",
    "link_count": 0,
    "link_to": "For Customer",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Coil Balance Type",
-   "link_count": 0,
-   "link_to": "Coil Balance Type",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -257,6 +277,17 @@
   },
   {
    "hidden": 0,
+   "is_query_report": 1,
+   "label": "Item Report",
+   "link_count": 0,
+   "link_to": "Item Report",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Stock Ledger Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
    "is_query_report": 0,
    "label": "Print Designer",
    "link_count": 0,
@@ -266,7 +297,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-10-22 02:46:02.056026",
+ "modified": "2026-11-27 00:35:20.541445",
  "modified_by": "Administrator",
  "module": "SS Coil",
  "name": "SS Coil Space",
@@ -303,6 +334,13 @@
    "link_to": "SS Coil Sales Report",
    "report_ref_doctype": "Sales Invoice",
    "type": "Report"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Item Ledger",
+   "link_to": "item-ledger",
+   "type": "Page"
   },
   {
    "color": "Orange",
@@ -375,6 +413,13 @@
    "type": "DocType"
   },
   {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Tolerances on Thickness",
+   "link_to": "Tolerances on Thickness",
+   "type": "DocType"
+  },
+  {
    "color": "Red",
    "doc_view": "List",
    "label": "Production Planning",
@@ -404,6 +449,14 @@
    "label": "Coil Tag Stock Trace",
    "link_to": "Coil Tag Stock Trace",
    "report_ref_doctype": "Tag Registry",
+   "type": "Report"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Item Report",
+   "link_to": "Item Report",
+   "report_ref_doctype": "Stock Ledger Entry",
    "type": "Report"
   }
  ],
